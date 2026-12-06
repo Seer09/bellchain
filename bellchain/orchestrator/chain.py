@@ -2,15 +2,48 @@
 no web3 dependency and signs exactly what the contract expects."""
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import time
+from pathlib import Path
 
-FOUNDRY = r"D:\tools\foundry"
-CAST = FOUNDRY + r"\cast.exe"
-FORGE = FOUNDRY + r"\forge.exe"
-CONTRACTS = r"D:\Projects\library\entanglement-key\bellchain\contracts"
-RPC = "http://127.0.0.1:8545"
+HERE = Path(__file__).resolve().parent
+PACKAGE = HERE.parent
+
+
+def _load_local():
+    """Read the gitignored `local` file at the repo root, if present."""
+    path = PACKAGE.parent / "local"
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip('"'))
+
+
+_load_local()
+
+
+def _tool(name):
+    exe = name + (".exe" if os.name == "nt" else "")
+    root = os.environ.get("FOUNDRY_BIN")
+    if root:
+        candidate = Path(root) / exe
+        if candidate.is_file():
+            return str(candidate)
+    found = shutil.which(name)
+    return found or exe
+
+
+CAST = _tool("cast")
+FORGE = _tool("forge")
+CONTRACTS = os.environ.get("BELLCHAIN_CONTRACTS", str(PACKAGE / "contracts"))
+RPC = os.environ.get("RPC_URL", "http://127.0.0.1:8545")
 
 TUPLE = "(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,uint16,uint16,uint16,uint8,uint32,uint64)"
 DIGEST_SIG = f"digest({TUPLE})"

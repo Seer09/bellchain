@@ -2,6 +2,7 @@
 commits each decision transition to the ledger."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,7 +16,7 @@ import chain as c
 import data as D
 from model import TransformerPolicy
 
-ROOT = Path(r"D:\Projects\library\entanglement-key\bellchain")
+ROOT = Path(os.environ.get("BELLCHAIN_ROOT", Path(__file__).resolve().parents[1]))
 ACTS = ["ACCEPT", "HARDEN", "ABORT_RETRY", "QUARANTINE"]
 PK = {
     "gov": "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",

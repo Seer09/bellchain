@@ -1,29 +1,58 @@
 name: ci
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  rust:
+  simulator:
+    name: simulator (rust)
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: bellchain/qcore } }
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bellchain/qcore
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: bellchain/qcore
       - run: cargo test --release
 
   contracts:
+    name: contracts (foundry)
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: bellchain/contracts } }
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bellchain/contracts
     steps:
       - uses: actions/checkout@v4
       - uses: foundry-rs/foundry-toolchain@v1
-      - run: forge install foundry-rs/forge-std --no-commit
-      - run: forge test
+      - run: git clone --depth 1 https://github.com/foundry-rs/forge-std lib/forge-std
+      - run: forge test -vv
 
-  python:
+  policy:
+    name: policy (python)
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements.txt
       - run: python bellchain/tests/test_core.py

@@ -27,6 +27,8 @@ an epoch whose root covers those sessions.
 
 Per-machine paths and ports live in `local` at the repo root. It is gitignored on
 purpose — keep your anvil port, Foundry path and policy token there, not in code.
+`orchestrator/chain.py` reads that file at import, and every value can be
+overridden by a real environment variable of the same name.
 
 ## Measured
 
