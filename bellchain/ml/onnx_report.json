@@ -1,0 +1,7 @@
+{
+  "artifact_keccak": "0xb69beeab6e1f0cc76190f8dee92dca270ba6ad34aa82f233ab8fff19201a6bb9",
+  "max_abs_diff": 1.4e-06,
+  "torch_ms": 1.8431,
+  "onnx_ms": 0.2642,
+  "onnx_kb": 442.2
+}

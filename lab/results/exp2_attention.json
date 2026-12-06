@@ -1,0 +1,21 @@
+{
+  "grant_rate": 0.717,
+  "auc": {
+    "transformer": 0.9632,
+    "logistic_raw": 0.8339,
+    "logistic_interactions": 0.8822,
+    "tree_depth3": 0.8669
+  },
+  "params": {
+    "transformer": 17409,
+    "logistic_interactions": 21
+  },
+  "occlusion": {
+    "sufficiency_top1": 0.985,
+    "mean_top1_delta_logit": 3.454
+  },
+  "inference_ms": {
+    "p50": 0.526,
+    "p99": 1.004
+  }
+}

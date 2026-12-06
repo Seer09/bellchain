@@ -1,0 +1,10 @@
+{
+  "n_hard_attack": 496,
+  "n_easy_attack": 1008,
+  "macro_with_nb": 0.9908,
+  "macro_without_nb": 0.9642,
+  "attack_recall_hard_with_nb": 0.996,
+  "attack_recall_hard_without_nb": 1.0,
+  "attack_recall_easy_with_nb": 1.0,
+  "attack_recall_easy_without_nb": 1.0
+}

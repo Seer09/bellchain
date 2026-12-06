@@ -1,0 +1,47 @@
+{
+  "static_e91": {
+    "f1": [
+      0.9181,
+      0.0,
+      0.4584,
+      0.0
+    ],
+    "macro": 0.3441,
+    "acc": 0.8323
+  },
+  "mlp_flat": {
+    "f1": [
+      0.9933,
+      0.9463,
+      0.7448,
+      0.9975
+    ],
+    "macro": 0.9205,
+    "acc": 0.9836,
+    "false_quarantine": 0.003
+  },
+  "per_link_transformer": {
+    "f1": [
+      0.997,
+      0.9817,
+      0.9731,
+      0.999
+    ],
+    "macro": 0.9877,
+    "acc": 0.9945,
+    "false_quarantine": 0.002
+  },
+  "full_transformer": {
+    "f1": [
+      0.9975,
+      0.9851,
+      0.9805,
+      1.0
+    ],
+    "macro": 0.9908,
+    "acc": 0.9955,
+    "false_quarantine": 0.0
+  },
+  "latency_ms_batch1": 1.255,
+  "ttd_sessions": 0
+}

@@ -1,0 +1,24 @@
+# local machine settings — never committed
+local
+
+# generated corpus and trained artifacts
+bellchain/data/**/*.jsonl
+bellchain/data/mix/
+bellchain/data/demo_*.jsonl
+*.npz
+*.pt
+bellchain/orchestrator/demo_result_*.json
+
+# build output
+bellchain/qcore/target/
+bellchain/contracts/out/
+bellchain/contracts/cache/
+bellchain/contracts/broadcast/
+bellchain/contracts/lib/
+__pycache__/
+*.pyc
+
+# harness scratch
+.ptc-repl-*
+node_modules/
+.DS_Store

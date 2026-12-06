@@ -1,0 +1,27 @@
+{
+  "threshold": "3-of-5",
+  "unseal_ms": 0.915,
+  "grant_probability": 0.9916,
+  "warm": {
+    "p50_ms": 0.0319,
+    "p99_ms": 0.091
+  },
+  "before_revocation": [
+    true,
+    "ok"
+  ],
+  "after_revocation": [
+    false,
+    "revoked"
+  ],
+  "budget_exhausted": [
+    false,
+    "expired or exhausted"
+  ],
+  "tampered_lease": [
+    false,
+    "bad signature"
+  ],
+  "ledger_events": 2,
+  "batch_root": "7e60d3a587b4acfc"
+}

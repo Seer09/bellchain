@@ -1,0 +1,47 @@
+{
+  "rps": 300,
+  "requests": 1080000,
+  "bound_s": 10.0,
+  "strategies": {
+    "ttl_60s": {
+      "mean_lag_s": 25.71,
+      "p99_lag_s": 51.39,
+      "unauthorized_reads": 2550,
+      "unauthorized_pct_of_traffic": 0.2361,
+      "refused_reads": 0,
+      "availability_pct": 100.0
+    },
+    "ttl_600s": {
+      "mean_lag_s": 257.1,
+      "p99_lag_s": 513.95,
+      "unauthorized_reads": 24836,
+      "unauthorized_pct_of_traffic": 2.2996,
+      "refused_reads": 0,
+      "availability_pct": 100.0
+    },
+    "epoch_30s": {
+      "mean_lag_s": 12.86,
+      "p99_lag_s": 25.7,
+      "unauthorized_reads": 1261,
+      "unauthorized_pct_of_traffic": 0.1168,
+      "refused_reads": 0,
+      "availability_pct": 100.0
+    },
+    "bulletin_10s": {
+      "mean_lag_s": 1.37,
+      "p99_lag_s": 2.94,
+      "unauthorized_reads": 143,
+      "unauthorized_pct_of_traffic": 0.0132,
+      "refused_reads": 60016,
+      "availability_pct": 94.443
+    },
+    "bulletin_10s_mirror3": {
+      "mean_lag_s": 1.21,
+      "p99_lag_s": 2.93,
+      "unauthorized_reads": 131,
+      "unauthorized_pct_of_traffic": 0.0121,
+      "refused_reads": 0,
+      "availability_pct": 100.0
+    }
+  }
+}

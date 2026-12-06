@@ -1,0 +1,92 @@
+{
+  "checks": {
+    "clean_S": 2.8284,
+    "clean_QBER": 0.0,
+    "ir_S": 1.4142,
+    "ir_QBER": 0.25
+  },
+  "partial_intercept_sweep": [
+    {
+      "q": 0.0,
+      "S": 2.8284,
+      "QBER": 0.0,
+      "passes_S": true,
+      "passes_QBER": true,
+      "static_accept": true
+    },
+    {
+      "q": 0.1,
+      "S": 2.687,
+      "QBER": 0.025,
+      "passes_S": true,
+      "passes_QBER": true,
+      "static_accept": true
+    },
+    {
+      "q": 0.2,
+      "S": 2.5456,
+      "QBER": 0.05,
+      "passes_S": true,
+      "passes_QBER": true,
+      "static_accept": true
+    },
+    {
+      "q": 0.3,
+      "S": 2.4042,
+      "QBER": 0.075,
+      "passes_S": true,
+      "passes_QBER": true,
+      "static_accept": true
+    },
+    {
+      "q": 0.44,
+      "S": 2.2062,
+      "QBER": 0.11,
+      "passes_S": true,
+      "passes_QBER": true,
+      "static_accept": true
+    },
+    {
+      "q": 0.586,
+      "S": 1.9997,
+      "QBER": 0.1465,
+      "passes_S": false,
+      "passes_QBER": false,
+      "static_accept": false
+    },
+    {
+      "q": 0.7,
+      "S": 1.8385,
+      "QBER": 0.175,
+      "passes_S": false,
+      "passes_QBER": false,
+      "static_accept": false
+    }
+  ],
+  "depolarizing": [
+    {
+      "p": 0.0,
+      "S": 2.8284,
+      "QBER": 0.0
+    },
+    {
+      "p": 0.1,
+      "S": 2.5456,
+      "QBER": 0.05
+    },
+    {
+      "p": 0.2,
+      "S": 2.2627,
+      "QBER": 0.1
+    },
+    {
+      "p": 0.3,
+      "S": 1.9799,
+      "QBER": 0.15
+    }
+  ],
+  "device": {
+    "detection_rate": 0.3935,
+    "dark_count_rate": 0.0001
+  }
+}

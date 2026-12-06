@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<style>
+  html, body { margin:0; background:transparent; }
+  body { color: var(--foreground); font-family: var(--font-sans); }
+  .wrap { font-size: 13.5px; line-height: 1.45; }
+  .sec { margin-top: 26px; }
+  .sec:first-child { margin-top: 0; }
+  .kicker { font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 10px; font-weight: 600; }
+  .tagline { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .tag { border:1px solid var(--border); border-radius:999px; padding:2px 9px; font-size:11px; color:var(--muted-foreground); }
+  .tag b { color: var(--foreground); font-weight: 600; }
+
+  .tier { display:grid; grid-template-columns: 40px 1fr auto; gap:12px; align-items:center;
+          border:1px solid var(--border); border-left-width:2px; border-radius:9px; padding:9px 12px; margin-top:8px; }
+  .tier:first-of-type { margin-top:0; }
+  .tid { font-family: var(--font-mono); font-size:10.5px; color:var(--muted-foreground); }
+  .tname { font-weight:600; font-size:12.5px; }
+  .tsub { font-size:11.2px; color:var(--muted-foreground); margin-top:1px; }
+  .cost { font-family: var(--font-mono); font-size:11px; color:var(--muted-foreground); white-space:nowrap; }
+  .l0 { border-left-color: var(--border); }
+  .l1 { border-left-color: var(--accent); }
+  .l2 { border-left-color: var(--chart-3); }
+  .foot { margin-top:11px; font-size:11.3px; color:var(--muted-foreground); }
+  .foot b { color:var(--foreground); font-weight:600; }
+
+  .bars { display:grid; gap:12px; margin-top:4px; }
+  .brow { display:grid; grid-template-columns: 38px 1fr 40px; gap:10px; align-items:center; }
+  .blab { font-family: var(--font-mono); font-size:10.5px; color:var(--muted-foreground); }
+  .track { display:flex; height:22px; border-radius:6px; border:1px solid var(--border); background:var(--secondary); overflow:hidden; }
+  .seg { height:100%; }
+  .hd { flex:1; border-left:1px dashed var(--border); }
+  .tot { font-family:var(--font-mono); font-size:11px; text-align:right; color:var(--muted-foreground); }
+  .scale { display:flex; justify-content:space-between; margin:6px 50px 0 48px; font-family:var(--font-mono); font-size:9.5px; color:var(--muted-foreground); }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:12px; }
+  .li { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted-foreground); }
+  .sw { width:8px; height:8px; border-radius:2px; }
+
+  .tl { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top:1px solid var(--border); margin-top:10px; padding-right:10px; }
+  .tls { position:relative; min-width:0; padding:16px 14px 0 0; overflow-wrap: anywhere; }
+  .tls::before { content:''; position:absolute; top:-5px; left:0; width:9px; height:9px; border-radius:50%;
+                 background:var(--accent); box-shadow:0 0 0 3px var(--background); }
+  .tls.warn::before { background:var(--warning); }
+  .tls .t { font-family:var(--font-mono); font-size:10.5px; color:var(--muted-foreground); }
+  .tls .d { font-size:11.5px; margin-top:2px; line-height:1.35; }
+
+  .rows { display:grid; }
+  .arow { display:grid; grid-template-columns: 116px 1fr 52px; gap:10px; padding:9px 0; border-top:1px solid var(--border); }
+  .arow:first-child { border-top:0; padding-top:0; }
+  .aw { font-size:12px; font-weight:600; }
+  .ad { font-size:11.5px; color:var(--muted-foreground); }
+  .ac { font-family:var(--font-mono); font-size:10.5px; color:var(--muted-foreground); text-align:right; }
+
+  .phases { display:grid; grid-template-columns:repeat(auto-fit, minmax(118px,1fr)); gap:10px; }
+  .ph { border-top:2px solid var(--border); padding-top:8px; }
+  .ph .id { font-size:10.5px; letter-spacing:.08em; color:var(--muted-foreground); }
+  .ph .ttl { font-size:12.5px; font-weight:600; margin-top:1px; }
+  .ph .dsc { font-size:11.2px; color:var(--muted-foreground); margin-top:2px; line-height:1.35; }
+  .ph:last-child { border-top-color: var(--accent); }
+  .ph:last-child .id { color: var(--accent); }
+
+  @media (max-width: 560px) {
+    .tier { grid-template-columns: 34px 1fr; }
+    .cost { grid-column: 2; text-align:left; }
+    .arow { grid-template-columns: 96px 1fr; }
+    .ac { display:none; }
+    .tl { grid-template-columns: 1fr; border-top:0; border-left:1px solid var(--border); margin-left:4px; }
+    .tls { padding:0 0 14px 16px; }
+    .tls::before { top:4px; left:-5px; }
+    .scale { margin:6px 40px 0 48px; }
+  }
+</style>
+</head>
+<body>
+<div class='wrap'>
+
+  <div class='tagline'>
+    <span class='tag'><b>DEKs</b> at rest</span>
+    <span class='tag'><b>consortium</b> of several orgs</span>
+    <span class='tag'><b>100 ms</b> decision-to-use</span>
+  </div>
+
+  <div class='sec'>
+    <p class='kicker'>Key hierarchy</p>
+    <div class='tier l0'>
+      <div class='tid'>L0</div>
+      <div><div class='tname'>root ρ</div><div class='tsub'>DKG shares in each org's HSM — never assembled, not even at ceremony</div></div>
+      <div class='cost'>ceremony only</div>
+    </div>
+    <div class='tier l1'>
+      <div class='tid'>L1</div>
+      <div><div class='tname'>KEK · per tenant × domain</div><div class='tsub'>threshold-held, unsealed into a broker under a lease (≤ 15 min)</div></div>
+      <div class='cost'>30–40 ms cold</div>
+    </div>
+    <div class='tier l2'>
+      <div class='tid'>L2</div>
+      <div><div class='tname'>DEK · per object version</div><div class='tsub'>random, wrapped under the KEK, stored beside the ciphertext</div></div>
+      <div class='cost'>0.2 ms local</div>
+    </div>
+    <div class='foot'>Quorum cost is paid <b>once per domain lease</b>, never per object. That, not the model, is what makes 100 ms possible across a WAN.</div>
+  </div>
+
+  <div class='sec'>
+    <p class='kicker'>Where the 100 ms goes</p>
+    <div class='bars'>
+      <div class='brow'>
+        <div class='blab'>warm</div>
+        <div class='track'>
+          <div class='seg' style='width:21%;background:var(--chart-1)'></div>
+          <div class='seg' style='width:2%;background:var(--chart-2)'></div>
+          <div class='seg' style='width:1%;background:var(--chart-3)'></div>
+          <div class='seg' style='width:0.6%;background:var(--chart-5)'></div>
+          <div class='hd'></div>
+        </div>
+        <div class='tot'>25 ms</div>
+      </div>
+      <div class='brow'>
+        <div class='blab'>cold</div>
+        <div class='track'>
+          <div class='seg' style='width:26%;background:var(--chart-1)'></div>
+          <div class='seg' style='width:2%;background:var(--chart-2)'></div>
+          <div class='seg' style='width:6%;background:var(--chart-4)'></div>
+          <div class='seg' style='width:38%;background:var(--accent)'></div>
+          <div class='seg' style='width:1%;background:var(--chart-3)'></div>
+          <div class='hd'></div>
+        </div>
+        <div class='tot'>73 ms</div>
+      </div>
+    </div>
+    <div class='scale'><span>0</span><span>100 ms budget</span></div>
+    <div class='legend'>
+      <span class='li'><span class='sw' style='background:var(--chart-1)'></span>context + hops</span>
+      <span class='li'><span class='sw' style='background:var(--chart-2)'></span>lease verify</span>
+      <span class='li'><span class='sw' style='background:var(--chart-4)'></span>attention</span>
+      <span class='li'><span class='sw' style='background:var(--accent)'></span>quorum unseal</span>
+      <span class='li'><span class='sw' style='background:var(--chart-3)'></span>local DEK unwrap</span>
+      <span class='li'><span class='sw' style='background:var(--chart-5)'></span>cached verdict</span>
+      <span class='li'><span class='sw' style='border:1px dashed var(--border)'></span>headroom</span>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <p class='kicker'>When it becomes true</p>
+    <div class='tl'>
+      <div class='tls'><div class='t'>t0 · 25–73 ms</div><div class='d'>Lease verified locally, DEK unwrapped, data served. No chain, no consensus.</div></div>
+      <div class='tls'><div class='t'>audit anchor · 10–30 s</div><div class='d'>Decision and lease batched into a Merkle root for the record. Nothing waits on it.</div></div>
+      <div class='tls warn'><div class='t'>revocation · ≤ 10 s</div><div class='d'>A quorum-signed bulletin overtakes the batch; leases die with their credential.</div></div>
+    </div>
+    <div class='foot'>The gap between t0 and the anchor is the <b>optimism window</b>: a decision signed by a compromised node is honored until its epoch credential is revoked. That residual is the explicit price of 100 ms, and it belongs in the security case.</div>
+  </div>
+
+  <div class='sec'>
+    <p class='kicker'>Where attention runs</p>
+    <div class='rows'>
+      <div class='arow'><div class='aw'>lease grant</div><div class='ad'>Full evidence set; gate, pick the domain, emit the clause-level reason that gets anchored.</div><div class='ac'>≤ 6 ms</div></div>
+      <div class='arow'><div class='aw'>anomaly triage</div><div class='ad'>Sampled windows and every budget breach; attends over the subject's ledger history off the request path.</div><div class='ac'>off path</div></div>
+      <div class='arow'><div class='aw'>per operation</div><div class='ad'>Nothing. Deterministic lease check, because millions of decisions a day cannot each be a model call.</div><div class='ac'>≤ 2 ms</div></div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <p class='kicker'>Build order</p>
+    <div class='phases'>
+      <div class='ph'><div class='id'>P0</div><div class='ttl'>Spec + bench</div><div class='dsc'>schemas, lease semantics, latency rig, attention vs. baseline</div></div>
+      <div class='ph'><div class='id'>P1</div><div class='ttl'>Hot path</div><div class='dsc'>envelope, broker, leases, revocation bitmap — no chain yet</div></div>
+      <div class='ph'><div class='id'>P2</div><div class='ttl'>Consortium</div><div class='dsc'>DKG, epoch credentials, async anchor, reconciliation</div></div>
+      <div class='ph'><div class='id'>P3</div><div class='ttl'>Audit + governance</div><div class='dsc'>replayer, policy epochs, model registry, triage</div></div>
+      <div class='ph'><div class='id'>P4</div><div class='ttl'>Hardening</div><div class='dsc'>HSM cert, destruction drill, PQC, red team</div></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

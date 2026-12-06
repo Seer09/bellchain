@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKS — lab results</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); color: var(--foreground); font-size: 15px; line-height: 1.5; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted-foreground);
+       margin: 0 0 14px; font-weight: 600; }
+  h3 { font-size: 15px; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  .lede { color: var(--muted-foreground); max-width: 62ch; margin-bottom: 22px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  section { padding: 26px 0; border-top: 1px solid var(--border); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--secondary);
+          color: var(--secondary-foreground); border: 1px solid var(--border); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .note { font-size: 13px; color: var(--muted-foreground); }
+  .big { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; }
+  .bar-row { display: grid; grid-template-columns: 132px 1fr 76px; align-items: center; gap: 10px;
+             margin: 9px 0; font-size: 13px; }
+  .track { position: relative; height: 16px; background: var(--secondary); border-radius: 4px; overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: 4px; background: var(--chart-1); }
+  .fill.warn { background: var(--destructive); }
+  .fill.ok { background: var(--chart-2); }
+  .rule { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--destructive); opacity: .85; }
+  .rule-label { position: absolute; top: -20px; left: 0; font-size: 10px; color: var(--destructive);
+                white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--muted-foreground); font-size: 11px;
+       text-transform: uppercase; letter-spacing: .06em; padding: 0 10px 8px 0; }
+  td { padding: 9px 10px 9px 0; border-top: 1px solid var(--border); vertical-align: top; }
+  td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .ok { color: var(--success); }
+  .bad { color: var(--destructive); }
+  .mid { color: var(--warning); }
+  .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .kv div { padding: 12px 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+  .kv .label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground); }
+  .kv .val { font-family: var(--font-mono); font-size: 20px; margin-top: 2px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 5px 0; }
+  .adopt { border-left: 2px solid var(--accent); padding-left: 14px; }
+</style></head><body>
+
+<h1>Entanglement key system — what the lab found</h1>
+<p class="lede">Three claims were load-bearing in the plan: that 100 ms survives threshold unseal,
+that 10 s revocation is enforceable, and that attention earns its place. Two held with one condition
+each. The third did not hold as stated, and that changed the design.</p>
+<div class="chips"><span class="chip">20k requests × 3 topologies</span>
+<span class="chip">12k decisions, 3 models</span>
+<span class="chip">1.08M requests × 5 revocation paths</span>
+<span class="chip">3-of-5 prototype</span></div>
+
+<section>
+<h2>1 · 100 ms survives only with regional quorums</h2>
+<p class="note">Cold path = context build + attention + 3-of-5 unseal (2 rounds) + unwrap. Network legs modelled with base RTT plus lognormal jitter; 5% of reads are cold.</p>
+<div class="bar-row"><span>co-located</span><span class="track"><span class="fill ok" style="width:2.1%"></span></span><span class="mono">12.8 ms</span></div>
+<div class="bar-row"><span>regional quorum</span><span class="track"><span class="fill ok" style="width:10%"></span></span><span class="mono">59.9 ms</span></div>
+<div class="bar-row"><span>global quorum</span><span class="track"><span class="fill warn" style="width:96%"></span>
+<span class="rule" style="left:16.7%"></span></span><span class="mono bad">575.9 ms</span></div>
+<p class="note" style="margin-top:6px">p99 end-to-end. Red line = 100 ms. A global 3-of-5 with 90 ms inter-region RTT puts 4.96% of reads over budget;
+a regional quorum holds p99 at 60 ms with zero overruns. The root stays cross-region because it is only touched at ceremony and rotation.</p>
+</section>
+
+<section>
+<h2>2 · 10 s revocation is a replication problem, not a clock problem</h2>
+<table>
+<thead><tr><th>enforcement path</th><th class="num">mean lag</th><th class="num">p99 lag</th><th class="num">unauthorized reads</th><th class="num">availability</th></tr></thead>
+<tbody>
+<tr><td>lease TTL 60 s</td><td class="num">25.7 s</td><td class="num">51.4 s</td><td class="num">2,550</td><td class="num ok">100%</td></tr>
+<tr><td>lease TTL 600 s</td><td class="num">257 s</td><td class="num">514 s</td><td class="num bad">24,836</td><td class="num ok">100%</td></tr>
+<tr><td>wait for the 30 s anchor</td><td class="num">12.9 s</td><td class="num">25.7 s</td><td class="num">1,261</td><td class="num ok">100%</td></tr>
+<tr><td>10 s bulletin, one channel</td><td class="num ok">1.37 s</td><td class="num ok">2.94 s</td><td class="num ok">143</td><td class="num bad">94.4%</td></tr>
+<tr><td>10 s bulletin, three mirrors</td><td class="num ok">1.21 s</td><td class="num ok">2.93 s</td><td class="num ok">131</td><td class="num ok">100%</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">1.08M requests, 10 revocations/h, channel outages at 6/h × 18 s mean. The single-channel bulletin is 18× faster than a 60 s TTL
+but refuses 5.6% of reads because the news is stale. Three independent mirrors remove the refusals without loosening the bound.
+Design change: the 10 s bound is enforced on <em>new leases</em>; a read holding a fresh lease keeps serving through a single-mirror outage.</p>
+</section>
+
+<section>
+<h2>3 · Attention does not beat a tree on accuracy</h2>
+<div class="bar-row"><span>tree, depth 7</span><span class="track"><span class="fill ok" style="width:81.8%"></span></span><span class="mono">0.964</span></div>
+<div class="bar-row"><span>transformer, 17k params</span><span class="track"><span class="fill" style="width:81.6%"></span></span><span class="mono">0.963</span></div>
+<div class="bar-row"><span>tree, depth 3</span><span class="track"><span class="fill" style="width:33.5%"></span></span><span class="mono">0.867</span></div>
+<div class="bar-row"><span>logistic + 15 products</span><span class="track"><span class="fill" style="width:41.1%"></span></span><span class="mono">0.882</span></div>
+<div class="bar-row"><span>logistic, raw</span><span class="track"><span class="fill" style="width:17.0%"></span></span><span class="mono">0.834</span></div>
+<p class="note" style="margin-top:6px">AUC on 3,000 held-out decisions, ground truth built from conjunctions. The tree depth was chosen on a validation split, then scored once. It edges the transformer and costs microseconds.</p>
+<div class="kv" style="margin-top:14px">
+<div><div class="label">occlusion sufficiency, top-1</div><div class="val">98.5%</div><div class="note">deleting the named clause moves the score by &gt; 0.2 logits</div></div>
+<div><div class="label">inference p50 / p99</div><div class="val">0.53 / 1.00 ms</div><div class="note">batch 1, CPU, inside the 6 ms grant budget</div></div>
+<div><div class="label">mean top-1 logit delta</div><div class="val">3.45</div><div class="note">the explained clause is the decisive one</div></div>
+</div>
+<p class="note" style="margin-top:12px">The model is cheap and its explanations are real, but its accuracy is reproducible by a handful of splits.
+Design change: grant decisions are made by the deterministic policy and the tree; the transformer is kept for what the tree cannot do —
+one scorer over heterogeneous evidence, and a per-clause attribution that gets anchored. It is no longer justified as a better classifier.</p>
+</section>
+
+<section>
+<h2>4 · The point that holds</h2>
+<div class="adopt">
+<ul>
+<li><strong>3-of-5 root, regional 2-of-3 KEK quorums.</strong> Cross-region only at ceremony and rotation, where latency is not the constraint.</li>
+<li><strong>10 s bound, three bulletin mirrors, fail-closed on new leases.</strong> Existing leases ride out a single-mirror outage; no read is refused for stale news alone.</li>
+<li><strong>Attention explains, rules decide.</strong> Tree plus hard vetoes on the hot path; the model scores the same evidence to produce the anchored reason and to triage.</li>
+<li><strong>Leases carry budgets, not just expiry.</strong> 60 s, 250 ops: revocation lag is bounded by the bulletin, not by how long a client sits on a key.</li>
+</ul>
+</div>
+<div class="kv" style="margin-top:18px">
+<div><div class="label">threshold unseal, 32 B</div><div class="val">0.92 ms</div><div class="note">3 of 5 shares, GF(256)</div></div>
+<div><div class="label">warm verify + unwrap</div><div class="val">0.032 ms</div><div class="note">p50, 2,000 ops</div></div>
+<div><div class="label">p99 warm</div><div class="val">0.091 ms</div><div class="note">budget was 1 ms</div></div>
+</div>
+</section>
+
+<section>
+<h2>5 · What the prototype actually did</h2>
+<p class="note">A 3-of-5 ceremony unsealed the KEK, a lease was minted against a scored decision, 120 operations ran, then the subject was revoked.</p>
+<table>
+<thead><tr><th>step</th><th>expected</th><th>observed</th></tr></thead>
+<tbody>
+<tr><td>combine 3 shares</td><td>root recovered, KEK derived</td><td class="ok mono">ok, 0.92 ms</td></tr>
+<tr><td>lease verify before revocation</td><td>accepted</td><td class="ok mono">true, “ok”</td></tr>
+<tr><td>lease verify after revocation</td><td>rejected</td><td class="ok mono">false, “revoked”</td></tr>
+<tr><td>lease past 250 ops</td><td>rejected, distinct reason</td><td class="ok mono">false, “expired or exhausted”</td></tr>
+<tr><td>tampered lease body</td><td>rejected</td><td class="ok mono">false, “bad signature”</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">SHA-256 keystream and HMAC stand in for AES-KW and Ed25519, and a dealer stands in for DKG. The structure, the failure modes and the timings are real;
+the primitives are placeholders.</p>
+</section>
+
+<section>
+<h2>6 · What this does not prove</h2>
+<ul class="note">
+<li>Latency numbers are CPU-measured plus a modelled network; no WAN was actually crossed.</li>
+<li>The revocation simulator assumes independent mirror outages; correlated failure is the case a single-region mirror set would lose.</li>
+<li>Attention equivalence is shown on one synthetic policy surface; real evidence is messier and may favour neither model.</li>
+<li>Nothing here validates the cryptographic deployment: threshold signatures, DKG, and HSM custody are still paper.</li>
+<li>Cascade and destruction semantics are designed but not yet exercised in code.</li>
+</ul>
+</section>
+
+</body></html>
