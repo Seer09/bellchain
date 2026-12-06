@@ -23,6 +23,11 @@ python bellchain/orchestrator/p4_chain_test.py                  # contract-only 
 Each demo replays a held-out episode, commits every decision transition, and closes
 an epoch whose root covers those sessions.
 
+## Local settings
+
+Per-machine paths and ports live in `local` at the repo root. It is gitignored on
+purpose — keep your anvil port, Foundry path and policy token there, not in code.
+
 ## Measured
 
 | | |
