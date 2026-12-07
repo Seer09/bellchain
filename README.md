@@ -1,4 +1,4 @@
-# Entangled Key System
+# BELLCHAIN
 
 Logical entanglement (threshold root, KEKs, leases, witness) over DEKs, with a consortium
 ledger for anchoring and a transformer that ranks and explains access decisions.
